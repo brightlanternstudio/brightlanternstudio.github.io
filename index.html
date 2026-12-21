@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!--
+  =====================================================================
+    Bright Lantern Studio · index.html
+    Single-file site for GitHub Pages (https://brightlanternstudio.github.io/)
+    - No build step, no frameworks, no external images.
+    - Only external resource: Google Fonts (Plus Jakarta Sans).
+    - No analytics, no cookies, no trackers. Nothing is collected.
+
+    TAGLINE IDEAS (current: "Lighting up little moments of play.")
+      1. "Small games. Warm glow."
+      2. "Thoughtful play, softly lit."
+    To switch, edit the .hero__tagline text and the meta descriptions.
+  =====================================================================
+  -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <!-- Privacy & security: only inline code + Google Fonts may load. No data leaves the page. -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+
+  <!-- SEO -->
+  <title>Bright Lantern Studio · Indie puzzle games &amp; thoughtful apps</title>
+  <meta name="description" content="Bright Lantern Studio is a small independent studio making calm puzzle games and simple, thoughtful apps for all ages. Lighting up little moments of play.">
+  <link rel="canonical" href="https://brightlanternstudio.github.io/">
+  <meta name="theme-color" content="#0a0f24">
+  <meta name="color-scheme" content="dark">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bright Lantern Studio">
+  <meta property="og:title" content="Bright Lantern Studio · Lighting up little moments of play">
+  <meta property="og:description" content="Calm puzzle games and simple, thoughtful apps for all ages, from a small independent studio.">
+  <meta property="og:url" content="https://brightlanternstudio.github.io/">
+  <meta property="og:locale" content="en_US">
+  <!-- Optional: add a 1200×630 PNG to your repo and uncomment for richer link previews.
+  <meta property="og:image" content="https://brightlanternstudio.github.io/og-image.png">
+  <meta name="twitter:image" content="https://brightlanternstudio.github.io/og-image.png">
+  -->
+
+  <!-- Twitter card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Bright Lantern Studio · Lighting up little moments of play">
+  <meta name="twitter:description" content="Calm puzzle games and simple, thoughtful apps for all ages, from a small independent studio.">
+
+  <!-- Favicon: the same lantern as the logo, as an inline SVG data URI -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='f' cx='50%25' cy='62%25' r='55%25'%3E%3Cstop offset='0' stop-color='%23fff4cf'/%3E%3Cstop offset='.45' stop-color='%23ffc35a'/%3E%3Cstop offset='1' stop-color='%23ef8a3a'/%3E%3C/radialGradient%3E%3CradialGradient id='g' cx='50%25' cy='55%25' r='50%25'%3E%3Cstop offset='0' stop-color='%23ffb84d' stop-opacity='.55'/%3E%3Cstop offset='1' stop-color='%23ffb84d' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%230a0f24'/%3E%3Ccircle cx='32' cy='36' r='22' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='8' r='3.5' fill='none' stroke='%23f6b94d' stroke-width='2.5'/%3E%3Cpath d='M22 17l4-6h12l4 6z' fill='%23f6b94d'/%3E%3Crect x='18' y='17' width='28' height='4' rx='2' fill='%23f6b94d'/%3E%3Crect x='21' y='21' width='22' height='28' rx='4' fill='%23f6b94d' fill-opacity='.12' stroke='%23f6b94d' stroke-width='2.5'/%3E%3Cpath d='M32 26c4 5 6 8 6 12a6 6 0 0 1-12 0c0-4 2-7 6-12z' fill='url(%23f)'/%3E%3Crect x='18' y='49' width='28' height='4' rx='2' fill='%23f6b94d'/%3E%3Cpath d='M22 53h20l-3 4H25z' fill='%23f6b94d'/%3E%3C/svg%3E">
+
+  <!-- Structured data (helps search engines understand who you are) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Bright Lantern Studio",
+    "url": "https://brightlanternstudio.github.io/",
+    "email": "studiobrightlantern@gmail.com",
+    "slogan": "Lighting up little moments of play."
+  }
+  </script>
+
+  <!-- Google Fonts (the only external resource) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+
+  <!-- Mark that JS is running before first paint, so reveal-on-scroll never hides content for no-JS visitors -->
+  <script>document.documentElement.classList.add('js');</script>
+
+  <style>
+    /* =================================================================
+       1. DESIGN TOKENS — change the theme here
+       ================================================================= */
+    :root {
+      /* Colours: night sky */
+      --c-bg:            #0a0f24;
+      --c-bg-deep:       #070b1b;
+      --c-bg-raise:      #111a3c;
+      --c-surface:       rgba(255, 255, 255, 0.035);
+      --c-surface-2:     rgba(255, 255, 255, 0.06);
+      --c-line:          rgba(255, 255, 255, 0.09);
+      --c-line-strong:   rgba(255, 255, 255, 0.18);
+
+      /* Colours: text (all AA or better on --c-bg) */
+      --c-text:          #eef1fb;
+      --c-text-muted:    #aeb6d3;
+      --c-text-faint:    #8f98ba;
+
+      /* Colours: lantern glow */
+      --c-amber:         #f6b94d;
+      --c-amber-soft:    #ffd88a;
+      --c-ember:         #ef8a3a;
+      --c-on-amber:      #22160a;
+      --rgb-glow:        246 185 77;   /* used as rgb(var(--rgb-glow) / alpha) */
+      --c-mint:          #8ee3c8;
+      --rgb-mint:        142 227 200;
+      --c-focus:         #ffd88a;
+
+      /* Typography */
+      --font: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --fs-xs:   0.8125rem;
+      --fs-sm:   0.9375rem;
+      --fs-base: 1.0625rem;
+      --fs-lg:   clamp(1.125rem, 1.02rem + 0.45vw, 1.3rem);
+      --fs-h3:   1.25rem;
+      --fs-h2:   clamp(1.9rem, 1.45rem + 1.9vw, 2.75rem);
+      --fs-h1:   clamp(2.35rem, 1.55rem + 3.8vw, 4.25rem);
+      --lh-tight: 1.1;
+      --lh-body:  1.65;
+
+      /* Spacing scale */
+      --space-1: 0.25rem;
+      --space-2: 0.5rem;
+      --space-3: 0.75rem;
+      --space-4: 1rem;
+      --space-5: 1.5rem;
+      --space-6: 2rem;
+      --space-7: 3rem;
+      --space-8: 4rem;
+      --space-9: 6rem;
+      --section-pad: clamp(4.5rem, 3rem + 6vw, 8rem);
+      --container: 72rem;
+      --gutter: clamp(1rem, 0.6rem + 2.4vw, 2rem);
+      --header-h: 72px;
+
+      /* Shape */
+      --radius-sm:   10px;
+      --radius:      18px;
+      --radius-lg:   26px;
+      --radius-pill: 999px;
+
+      /* Motion */
+      --ease-out:  cubic-bezier(0.22, 1, 0.36, 1);
+      --dur-fast:  300ms;
+      --dur:       500ms;
+      --dur-slow:  700ms;
+    }
+
+    /* =================================================================
+       2. RESET & BASE
+       ================================================================= */
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      scroll-padding-top: calc(var(--header-h) + 8px);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font);
+      font-size: var(--fs-base);
+      line-height: var(--lh-body);
+      color: var(--c-text);
+      background-color: var(--c-bg);
+      background-image: linear-gradient(180deg, var(--c-bg) 0%, #0c1330 55%, var(--c-bg-deep) 100%);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, p, ul { margin: 0; }
+    ul { padding: 0; list-style: none; }
+    a { color: inherit; }
+    svg { display: block; }
+    button { font: inherit; color: inherit; }
+    ::selection { background: rgb(var(--rgb-glow) / 0.35); color: #fff; }
+
+    /* Visible keyboard focus everywhere */
+    :focus-visible {
+      outline: 3px solid var(--c-focus);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+    :focus:not(:focus-visible) { outline: none; }
+
+    .sr-only {
+      position: absolute !important;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0 0 0 0);
+      white-space: nowrap; border: 0;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: var(--space-3);
+      left: var(--space-3);
+      z-index: 1000;
+      padding: var(--space-3) var(--space-5);
+      border-radius: var(--radius-pill);
+      background: var(--c-amber);
+      color: var(--c-on-amber);
+      font-weight: 700;
+      text-decoration: none;
+      transform: translateY(-160%);
+      transition: transform var(--dur-fast) var(--ease-out);
+    }
+    .skip-link:focus { transform: translateY(0); }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    /* =================================================================
+       3. BUTTONS (hover lift, press, subtle shine)
+       ================================================================= */
+    .btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      min-height: 48px;
+      padding: 0.8rem 1.5rem;
+      border: 1px solid transparent;
+      border-radius: var(--radius-pill);
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      line-height: 1.2;
+      text-decoration: none;
+      cursor: pointer;
+      overflow: hidden;
+      isolation: isolate;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform var(--dur-fast) var(--ease-out);
+    }
+    .btn svg { width: 1.15em; height: 1.15em; flex: none; }
+    /* hover tint layer (opacity only) */
+    .btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: rgba(255, 255, 255, 0.08);
+      opacity: 0;
+      transition: opacity var(--dur-fast) var(--ease-out);
+    }
+    /* shine sweep (transform only) */
+    .btn::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.42) 50%, transparent 70%);
+      transform: translateX(-130%);
+      transition: transform var(--dur-slow) var(--ease-out);
+      pointer-events: none;
+    }
+    @media (hover: hover) {
+      .btn:hover { transform: translateY(-2px); }
+      .btn:hover::before { opacity: 1; }
+      .btn:hover::after { transform: translateX(130%); }
+    }
+    .btn:active { transform: translateY(0) scale(0.97); }
+
+    .btn--primary {
+      color: var(--c-on-amber);
+      background: linear-gradient(180deg, var(--c-amber-soft), var(--c-amber) 55%, #eea43a);
+      box-shadow: 0 10px 30px -10px rgb(var(--rgb-glow) / 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+    .btn--ghost {
+      color: var(--c-text);
+      background: var(--c-surface);
+      border-color: var(--c-line-strong);
+    }
+    .btn--ghost::after { background: linear-gradient(110deg, transparent 30%, rgba(255, 216, 138, 0.18) 50%, transparent 70%); }
+    .btn--sm { min-height: 44px; padding: 0.6rem 1.1rem; font-size: var(--fs-xs); }
+
+    /* =================================================================
+       4. HEADER (sticky; blurs/solidifies on scroll; mobile menu)
+       ================================================================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--header-h);
+    }
+    /* Background layer fades in on scroll (opacity only) */
+    .site-header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(10, 15, 36, 0.78);
+      -webkit-backdrop-filter: blur(14px) saturate(140%);
+      backdrop-filter: blur(14px) saturate(140%);
+      border-bottom: 1px solid var(--c-line);
+      opacity: 0;
+      transition: opacity var(--dur) var(--ease-out);
+      pointer-events: none;
+    }
+    .site-header.is-scrolled::before,
+    .site-header.menu-open::before { opacity: 1; }
+
+    .header-inner {
+      position: relative;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.0625rem;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+    .brand__mark {
+      position: relative;
+      width: 36px;
+      height: 36px;
+      flex: none;
+    }
+    .brand__mark::before { /* soft glow behind the logo */
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 58%, rgb(var(--rgb-glow) / 0.35), transparent 65%);
+    }
+    .brand__mark svg { position: relative; width: 100%; height: 100%; }
+    .brand__name span { font-weight: 500; color: var(--c-text-muted); }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+    .nav-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 var(--space-4);
+      border-radius: var(--radius-pill);
+      color: var(--c-text-muted);
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      text-decoration: none;
+      transition: color var(--dur-fast) var(--ease-out);
+    }
+    .nav-link::after { /* underline glow, scales in */
+      content: "";
+      position: absolute;
+      left: var(--space-4);
+      right: var(--space-4);
+      bottom: 9px;
+      height: 2px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--c-amber-soft), var(--c-ember));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--dur-fast) var(--ease-out);
+    }
+    .nav-link:hover { color: var(--c-text); }
+    .nav-link:hover::after { transform: scaleX(1); }
+    .nav-menu .btn { margin-left: var(--space-2); }
+
+    /* Hamburger */
+    .nav-toggle {
+      display: none;
+      position: relative;
+      width: 46px;
+      height: 46px;
+      border: 1px solid var(--c-line-strong);
+      border-radius: 14px;
+      background: var(--c-surface);
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .nav-toggle__bar {
+      position: absolute;
+      left: 13px;
+      width: 18px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--c-text);
+      transition: transform var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
+    }
+    .nav-toggle__bar:nth-child(1) { top: 15px; }
+    .nav-toggle__bar:nth-child(2) { top: 21px; }
+    .nav-toggle__bar:nth-child(3) { top: 27px; }
+    .nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(2) { opacity: 0; transform: scaleX(0.2); }
+    .nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+    @media (max-width: 47.99rem) {
+      .nav-toggle { display: inline-block; }
+      .nav-menu {
+        position: absolute;
+        top: calc(100% + 6px);
+        left: var(--gutter);
+        right: var(--gutter);
+        flex-direction: column;
+        align-items: stretch;
+        gap: var(--space-1);
+        padding: var(--space-3);
+        border: 1px solid var(--c-line-strong);
+        border-radius: var(--radius-lg);
+        background: rgba(15, 22, 50, 0.97);
+        -webkit-backdrop-filter: blur(16px);
+        backdrop-filter: blur(16px);
+        box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.75);
+        transform-origin: top right;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px) scale(0.98);
+        transition: opacity var(--dur-fast) var(--ease-out),
+                    transform var(--dur-fast) var(--ease-out),
+                    visibility 0s linear var(--dur-fast);
+      }
+      .menu-open .nav-menu {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        transition: opacity var(--dur-fast) var(--ease-out),
+                    transform var(--dur-fast) var(--ease-out),
+                    visibility 0s;
+      }
+      .nav-link {
+        min-height: 52px;
+        padding: 0 var(--space-4);
+        font-size: var(--fs-base);
+        color: var(--c-text);
+        border-radius: var(--radius);
+      }
+      .nav-link::after { display: none; }
+      .nav-link:hover { background: var(--c-surface-2); }
+      .nav-menu .btn { margin: var(--space-2) 0 0; }
+    }
+
+    /* =================================================================
+       5. HERO
+       ================================================================= */
+    .hero {
+      position: relative;
+      isolation: isolate;
+      margin-top: calc(var(--header-h) * -1);   /* sits under the transparent header */
+      padding-top: var(--header-h);
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .hero__sky { /* static atmospheric gradients */
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(60rem 40rem at 78% 42%, rgb(var(--rgb-glow) / 0.13), transparent 60%),
+        radial-gradient(50rem 32rem at 10% 0%, rgba(98, 108, 220, 0.22), transparent 65%),
+        radial-gradient(70rem 30rem at 50% 115%, rgba(48, 58, 140, 0.45), transparent 70%);
+      /* fade out at the bottom so the hero blends into the next section */
+      -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent);
+      mask-image: linear-gradient(180deg, #000 70%, transparent);
+    }
+    .hero__canvas {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .hero__inner {
+      display: grid;
+      grid-template-columns: 1fr;
+      align-items: center;
+      gap: var(--space-6);
+      padding-block: var(--space-7) var(--space-8);
+    }
+    .hero__visual { order: -1; justify-self: center; }
+    .hero__content { text-align: center; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--c-amber-soft);
+    }
+    .eyebrow::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--c-amber);
+      box-shadow: 0 0 10px 2px rgb(var(--rgb-glow) / 0.7);
+    }
+    .hero__title {
+      margin-top: var(--space-4);
+      font-size: var(--fs-h1);
+      line-height: var(--lh-tight);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      text-wrap: balance;
+    }
+    .hero__title em {
+      font-style: normal;
+      background: linear-gradient(100deg, var(--c-amber-soft), var(--c-amber) 50%, var(--c-ember));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero__tagline {
+      margin-top: var(--space-4);
+      font-size: var(--fs-lg);
+      font-weight: 600;
+      color: var(--c-amber-soft);
+    }
+    .hero__intro {
+      margin: var(--space-3) auto 0;
+      max-width: 34rem;
+      font-size: var(--fs-base);
+      color: var(--c-text-muted);
+    }
+    .hero__actions {
+      margin-top: var(--space-6);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-3);
+    }
+
+    /* The big glowing lantern */
+    .lantern {
+      position: relative;
+      width: clamp(130px, 34vw, 300px);
+      aspect-ratio: 160 / 180;
+    }
+    .lantern__glow {
+      position: absolute;
+      left: 50%;
+      top: 55%;
+      width: 260%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgb(var(--rgb-glow) / 0.42) 0%, rgb(var(--rgb-glow) / 0.16) 28%, rgb(var(--rgb-glow) / 0.05) 48%, transparent 66%);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    .lantern__body {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+    .lantern__body svg { width: 100%; height: 100%; overflow: visible; }
+    .flame, .flame-core {
+      transform-box: fill-box;
+      transform-origin: 50% 100%;
+    }
+
+    /* Desktop hero: text left, lantern right */
+    @media (min-width: 56rem) {
+      .hero__inner {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: var(--space-8);
+      }
+      .hero__visual { order: 0; }
+      .hero__content { text-align: left; }
+      .hero__intro { margin-inline: 0; }
+      .hero__actions { justify-content: flex-start; }
+    }
+
+    /* =================================================================
+       6. SECTIONS (shared)
+       ================================================================= */
+    .section { padding-block: var(--section-pad); }
+    .section__head {
+      max-width: 40rem;
+      margin-bottom: var(--space-7);
+    }
+    .section__head--center { margin-inline: auto; text-align: center; }
+    .section__title {
+      margin-top: var(--space-3);
+      font-size: var(--fs-h2);
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      text-wrap: balance;
+    }
+    .section__lead {
+      margin-top: var(--space-4);
+      font-size: var(--fs-lg);
+      color: var(--c-text-muted);
+    }
+
+    /* =================================================================
+       7. GAMES & APPS CARDS
+       ================================================================= */
+    .app-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+      gap: var(--space-5);
+    }
+    .app-grid > li { display: flex; }
+
+    .app-card {
+      position: relative;
+      isolation: isolate;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: var(--space-5);
+      border: 1px solid var(--c-line);
+      border-radius: var(--radius-lg);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.018));
+      transition: transform var(--dur) var(--ease-out);
+    }
+    /* amber glow border (masked gradient ring), fades in */
+    .app-card::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(140deg, rgb(var(--rgb-glow) / 0.95), rgba(239, 138, 58, 0.35) 40%, rgb(var(--rgb-glow) / 0.08) 75%);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+      opacity: 0;
+      transition: opacity var(--dur) var(--ease-out);
+      pointer-events: none;
+    }
+    /* soft outer glow, fades in */
+    .app-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow: 0 22px 50px -22px rgb(var(--rgb-glow) / 0.55);
+      opacity: 0;
+      transition: opacity var(--dur) var(--ease-out);
+      pointer-events: none;
+    }
+    @media (hover: hover) {
+      .app-card:hover { transform: translateY(-6px); }
+      .app-card:hover::before,
+      .app-card:hover::after { opacity: 1; }
+      .app-card:hover .app-icon { transform: scale(1.07) rotate(-2deg); }
+    }
+    .app-card:focus-within::before,
+    .app-card:focus-within::after { opacity: 1; }
+
+    .app-card__top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+    .app-icon {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 64px;
+      height: 64px;
+      flex: none;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--g1), var(--g2));
+      color: var(--ink, #fff);
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 10px 24px -12px rgba(0, 0, 0, 0.7);
+      transition: transform var(--dur) var(--ease-out);
+    }
+    .app-icon--logo { background: var(--c-bg-raise); overflow: hidden; }
+    .app-icon--logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .app-icon::after { /* glossy highlight */
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.28), transparent 45%);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.3rem 0.75rem;
+      border: 1px solid;
+      border-radius: var(--radius-pill);
+      font-size: var(--fs-xs);
+      font-weight: 600;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+    .badge::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    .badge--soon {
+      color: var(--c-amber-soft);
+      background: rgb(var(--rgb-glow) / 0.1);
+      border-color: rgb(var(--rgb-glow) / 0.3);
+    }
+    .badge--live {
+      color: var(--c-mint);
+      background: rgb(var(--rgb-mint) / 0.1);
+      border-color: rgb(var(--rgb-mint) / 0.32);
+    }
+
+    .app-card__title {
+      margin-top: var(--space-5);
+      font-size: var(--fs-h3);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .app-card__desc {
+      margin-top: var(--space-2);
+      color: var(--c-text-muted);
+      font-size: var(--fs-sm);
+    }
+    .app-card__cta { margin-top: var(--space-5); }
+    .app-card__links {
+      margin-top: auto;
+      padding-top: var(--space-5);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-1) var(--space-4);
+      font-size: var(--fs-xs);
+    }
+    .app-card__links::before { /* hairline separator */
+      content: "";
+      flex-basis: 100%;
+      height: 1px;
+      margin-bottom: var(--space-3);
+      background: var(--c-line);
+    }
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+      color: var(--c-text-muted);
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-color: rgba(255, 255, 255, 0.25);
+      text-underline-offset: 4px;
+      transition: color var(--dur-fast) var(--ease-out);
+    }
+    .text-link:hover { color: var(--c-amber-soft); text-decoration-color: currentColor; }
+
+    /* =================================================================
+       8. ABOUT
+       ================================================================= */
+    .about {
+      position: relative;
+      background: linear-gradient(180deg, transparent, rgba(17, 26, 60, 0.55) 30%, rgba(17, 26, 60, 0.55) 70%, transparent);
+    }
+    .values {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+      gap: var(--space-5);
+    }
+    .value {
+      height: 100%;
+      padding: var(--space-6) var(--space-5);
+      border: 1px solid var(--c-line);
+      border-radius: var(--radius-lg);
+      background: var(--c-surface);
+    }
+    .value__icon {
+      display: grid;
+      place-items: center;
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      color: var(--c-amber-soft);
+      background: radial-gradient(circle at 50% 40%, rgb(var(--rgb-glow) / 0.25), rgb(var(--rgb-glow) / 0.06));
+      border: 1px solid rgb(var(--rgb-glow) / 0.25);
+    }
+    .value__icon svg { width: 26px; height: 26px; }
+    .value__title {
+      margin-top: var(--space-5);
+      font-size: var(--fs-h3);
+      font-weight: 700;
+    }
+    .value__text {
+      margin-top: var(--space-2);
+      color: var(--c-text-muted);
+      font-size: var(--fs-sm);
+    }
+
+    /* =================================================================
+       9. CONTACT
+       ================================================================= */
+    .contact-card {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      padding: clamp(2.5rem, 1.5rem + 5vw, 5rem) var(--space-5);
+      border: 1px solid rgb(var(--rgb-glow) / 0.22);
+      border-radius: calc(var(--radius-lg) + 6px);
+      background:
+        radial-gradient(40rem 20rem at 50% 0%, rgb(var(--rgb-glow) / 0.14), transparent 70%),
+        linear-gradient(180deg, rgba(23, 33, 74, 0.8), rgba(13, 20, 48, 0.8));
+      text-align: center;
+    }
+    .contact-card .section__head { margin-bottom: var(--space-6); }
+    .contact-card__email {
+      margin-top: var(--space-4);
+      font-size: var(--fs-sm);
+      color: var(--c-text-faint);
+      overflow-wrap: anywhere;
+    }
+
+    /* =================================================================
+       10. FOOTER
+       ================================================================= */
+    .site-footer {
+      padding-block: var(--space-8) var(--space-6);
+      border-top: 1px solid var(--c-line);
+      background: var(--c-bg-deep);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-7);
+    }
+    .footer-brand p {
+      margin-top: var(--space-4);
+      max-width: 22rem;
+      color: var(--c-text-muted);
+      font-size: var(--fs-sm);
+    }
+    .footer-legal__title {
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--c-text-faint);
+    }
+    .footer-legal__grid {
+      margin-top: var(--space-4);
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+      gap: var(--space-5);
+    }
+    .footer-app__name {
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      color: var(--c-text);
+    }
+    .footer-app ul { margin-top: var(--space-1); }
+    .footer-bottom {
+      margin-top: var(--space-7);
+      padding-top: var(--space-5);
+      border-top: 1px solid var(--c-line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      font-size: var(--fs-xs);
+      color: var(--c-text-faint);
+    }
+    .to-top svg { transition: transform var(--dur-fast) var(--ease-out); }
+    @media (hover: hover) { .to-top:hover svg { transform: translateY(-3px); } }
+
+    @media (min-width: 48rem) {
+      .footer-grid { grid-template-columns: 1fr 1.6fr; }
+    }
+
+    /* =================================================================
+       11. ANIMATIONS
+       ================================================================= */
+    /* Hero text: fade + slide up in a gentle stagger (on load) */
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: none; }
+    }
+    .js .hero-anim {
+      animation: rise var(--dur-slow) var(--ease-out) both;
+      animation-delay: calc(var(--i, 0) * 110ms + 120ms);
+    }
+
+    /* Lantern flame: soft, slow flicker */
+    @keyframes flicker {
+      0%, 100% { transform: scale(1, 1); }
+      22%      { transform: scale(0.97, 1.04) translateX(-0.4px); }
+      48%      { transform: scale(1.02, 0.97); }
+      71%      { transform: scale(0.98, 1.03) translateX(0.4px); }
+    }
+    @keyframes flicker-core {
+      0%, 100% { opacity: 1;    transform: scale(1); }
+      35%      { opacity: 0.82; transform: scale(0.95, 1.05); }
+      65%      { opacity: 0.95; transform: scale(1.03, 0.97); }
+    }
+    /* Lantern glow: slow pulse */
+    @keyframes glow-pulse {
+      0%, 100% { opacity: 0.75; transform: translate(-50%, -50%) scale(0.96); }
+      50%      { opacity: 1;    transform: translate(-50%, -50%) scale(1.04); }
+    }
+    /* Lantern: gentle float */
+    @keyframes bob {
+      0%, 100% { transform: translateY(0) rotate(-0.6deg); }
+      50%      { transform: translateY(-8px) rotate(0.6deg); }
+    }
+    .flame       { animation: flicker 3.4s ease-in-out infinite; }
+    .flame-core  { animation: flicker-core 2.6s ease-in-out infinite; }
+    .lantern__glow { animation: glow-pulse 5s ease-in-out infinite; }
+    .lantern__body { animation: bob 7s ease-in-out infinite; }
+
+    /* Reveal on scroll (only when JS is present) */
+    .js .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out);
+      transition-delay: var(--d, 0ms);
+    }
+    .js .reveal.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Respect reduced motion: no particles, no flicker, no reveal motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0ms !important;
+        scroll-behavior: auto !important;
+      }
+      .js .hero-anim,
+      .flame, .flame-core, .lantern__glow, .lantern__body { animation: none !important; }
+      .lantern__glow { transform: translate(-50%, -50%); }
+      .js .reveal { opacity: 1; transform: none; }
+      .hero__canvas { display: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Reusable SVG definitions: lantern logo symbol + gradients (not display:none, so gradients render everywhere) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="bl-metal" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffe2a3"/>
+        <stop offset="1" stop-color="#e09a35"/>
+      </linearGradient>
+      <radialGradient id="bl-flame" cx="50%" cy="66%" r="60%">
+        <stop offset="0" stop-color="#fff7dc"/>
+        <stop offset="0.4" stop-color="#ffcb66"/>
+        <stop offset="0.8" stop-color="#f59a3c"/>
+        <stop offset="1" stop-color="#e5762a"/>
+      </radialGradient>
+      <radialGradient id="bl-core" cx="50%" cy="70%" r="60%">
+        <stop offset="0" stop-color="#ffffff"/>
+        <stop offset="1" stop-color="#ffe8a8"/>
+      </radialGradient>
+      <radialGradient id="bl-glass" cx="50%" cy="58%" r="70%">
+        <stop offset="0" stop-color="#ffc65e" stop-opacity="0.5"/>
+        <stop offset="0.55" stop-color="#f6a640" stop-opacity="0.16"/>
+        <stop offset="1" stop-color="#1a2150" stop-opacity="0.6"/>
+      </radialGradient>
+
+      <!-- Lantern logo (64×64) -->
+      <symbol id="bl-lantern" viewBox="0 0 64 64">
+        <circle cx="32" cy="8" r="3.5" fill="none" stroke="url(#bl-metal)" stroke-width="2.5"/>
+        <path d="M22 17l4-6h12l4 6z" fill="url(#bl-metal)"/>
+        <rect x="18" y="17" width="28" height="4" rx="2" fill="url(#bl-metal)"/>
+        <rect x="21" y="21" width="22" height="28" rx="4" fill="url(#bl-glass)" stroke="url(#bl-metal)" stroke-width="2.5"/>
+        <path d="M32 26c4 5 6 8 6 12a6 6 0 0 1-12 0c0-4 2-7 6-12z" fill="url(#bl-flame)"/>
+        <path d="M32 33c1.8 2.3 2.8 3.8 2.8 5.6a2.8 2.8 0 0 1-5.6 0c0-1.8 1-3.3 2.8-5.6z" fill="url(#bl-core)"/>
+        <rect x="18" y="49" width="28" height="4" rx="2" fill="url(#bl-metal)"/>
+        <path d="M22 53h20l-3 4H25z" fill="url(#bl-metal)"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============================ HEADER ============================ -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" id="brand-link">
+        <span class="brand__mark"><svg aria-hidden="true" focusable="false"><use href="#bl-lantern"/></svg></span>
+        <span class="brand__name">Bright Lantern <span>Studio</span></span>
+      </a>
+
+      <nav aria-label="Primary">
+        <button class="nav-toggle" id="nav-toggle" type="button"
+                aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+          <span class="nav-toggle__bar" aria-hidden="true"></span>
+          <span class="nav-toggle__bar" aria-hidden="true"></span>
+          <span class="nav-toggle__bar" aria-hidden="true"></span>
+        </button>
+        <ul class="nav-menu" id="primary-nav">
+          <li><a class="nav-link" href="#apps">Games &amp; Apps</a></li>
+          <li><a class="nav-link" href="#about">About</a></li>
+          <li><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- ============================= HERO ============================= -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero__sky" aria-hidden="true"></div>
+      <canvas class="hero__canvas" id="fireflies" aria-hidden="true"></canvas>
+
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <p class="eyebrow hero-anim" style="--i:0">Independent games &amp; apps</p>
+          <h1 class="hero__title hero-anim" id="hero-title" style="--i:1">
+            Thoughtful games and apps, <em>made to glow.</em>
+          </h1>
+          <p class="hero__tagline hero-anim" style="--i:2">Lighting up little moments of play.</p>
+          <p class="hero__intro hero-anim" style="--i:3">
+            Bright Lantern Studio is a small, independent studio crafting calm puzzle games
+            and simple, useful apps for players of every age.
+          </p>
+          <div class="hero__actions hero-anim" style="--i:4">
+            <a class="btn btn--primary" href="#apps">
+              Explore our games
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+            </a>
+            <a class="btn btn--ghost" href="#contact">Contact us</a>
+          </div>
+        </div>
+
+        <!-- Decorative glowing lantern -->
+        <div class="hero__visual" aria-hidden="true">
+          <div class="lantern">
+            <div class="lantern__glow"></div>
+            <div class="lantern__body">
+              <svg viewBox="0 0 160 180" focusable="false">
+                <!-- hook ring -->
+                <circle cx="80" cy="14" r="9" fill="none" stroke="url(#bl-metal)" stroke-width="4"/>
+                <!-- cap -->
+                <path d="M50 40 L64 23 H96 L110 40 Z" fill="url(#bl-metal)"/>
+                <rect x="42" y="38" width="76" height="11" rx="5.5" fill="url(#bl-metal)"/>
+                <!-- glass -->
+                <rect x="50" y="49" width="60" height="98" rx="11" fill="url(#bl-glass)" stroke="url(#bl-metal)" stroke-width="3"/>
+                <!-- frame bars -->
+                <path d="M64 51 V145 M96 51 V145" stroke="#ffd88a" stroke-opacity="0.28" stroke-width="2"/>
+                <!-- glass highlight -->
+                <path d="M56 58 V96" stroke="#fff" stroke-opacity="0.18" stroke-width="3" stroke-linecap="round"/>
+                <!-- flame -->
+                <path class="flame" d="M80 72 C90 86 96 96 96 108 A16 16 0 0 1 64 108 C64 96 70 86 80 72 Z" fill="url(#bl-flame)"/>
+                <path class="flame-core" d="M80 92 C85 99 88 104 88 110 A8 8 0 0 1 72 110 C72 104 75 99 80 92 Z" fill="url(#bl-core)"/>
+                <rect x="79" y="123" width="2" height="9" rx="1" fill="#6b4a1e"/>
+                <!-- base -->
+                <rect x="42" y="146" width="76" height="11" rx="5.5" fill="url(#bl-metal)"/>
+                <path d="M52 157 H108 L100 170 H60 Z" fill="url(#bl-metal)"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================== GAMES & APPS ========================== -->
+    <section class="section" id="apps" aria-labelledby="apps-title">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">Games &amp; Apps</p>
+          <h2 class="section__title" id="apps-title">Our first little light</h2>
+          <p class="section__lead">Calm, clever puzzles designed to be picked up for a minute and enjoyed for much longer. More games and apps are on the way.</p>
+        </header>
+
+        <!-- Cards are generated from the APPS array in the script below -->
+        <ul class="app-grid" id="app-grid" aria-label="Our games and apps"></ul>
+        <noscript>
+          <p class="section__lead">Turn on JavaScript to see our games and apps, or email us at studiobrightlantern@gmail.com.</p>
+        </noscript>
+      </div>
+    </section>
+
+    <!-- ============================= ABOUT ============================= -->
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <header class="section__head section__head--center reveal">
+          <p class="eyebrow">About the studio</p>
+          <h2 class="section__title" id="about-title">Small studio, warm light</h2>
+          <p class="section__lead">
+            We're a small independent studio with a simple belief: the best games and apps feel like a
+            friendly light in the evening. We make things that are easy to start, kind to your time, fair
+            to your wallet and safe for the whole family, then polish them until they feel just right.
+          </p>
+        </header>
+
+        <ul class="values">
+          <li class="reveal" style="--d:0ms">
+            <article class="value">
+              <div class="value__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.2c.9 1.3 2.1 2 3.5 2s2.6-.7 3.5-2"/><path d="M9 9.5h.01M15 9.5h.01" stroke-width="2.6"/></svg>
+              </div>
+              <h3 class="value__title">Simple &amp; joyful</h3>
+              <p class="value__text">Clean designs, gentle learning curves and puzzles that feel good to solve. No clutter, no confusion.</p>
+            </article>
+          </li>
+          <li class="reveal" style="--d:120ms">
+            <article class="value">
+              <div class="value__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17M7.5 20.5h9M5 7h14"/><path d="M5 7l-3 6a3 3 0 0 0 6 0L5 7zM19 7l-3 6a3 3 0 0 0 6 0l-3-6z"/></svg>
+              </div>
+              <h3 class="value__title">Fair to players</h3>
+              <p class="value__text">No tricks and no pay-to-win traps. Clear choices and honest pricing, so play stays fun for everyone.</p>
+            </article>
+          </li>
+          <li class="reveal" style="--d:240ms">
+            <article class="value">
+              <div class="value__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+              </div>
+              <h3 class="value__title">Privacy-respecting</h3>
+              <p class="value__text">We collect as little as possible and explain it in plain words. Every app has a clear privacy policy.</p>
+            </article>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================ CONTACT ============================ -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-card reveal">
+          <header class="section__head section__head--center">
+            <p class="eyebrow">Contact</p>
+            <h2 class="section__title" id="contact-title">Say hello</h2>
+            <p class="section__lead">Got a question, an idea, feedback on a puzzle, or just want to say hi? We read every message and we'd love to hear from you.</p>
+          </header>
+          <a class="btn btn--primary" href="mailto:studiobrightlantern@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>
+            Email the studio
+          </a>
+          <p class="contact-card__email">studiobrightlantern@gmail.com</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================= FOOTER ============================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#top">
+            <span class="brand__mark"><svg aria-hidden="true" focusable="false"><use href="#bl-lantern"/></svg></span>
+            <span class="brand__name">Bright Lantern <span>Studio</span></span>
+          </a>
+          <p>Lighting up little moments of play. Calm puzzle games and simple, thoughtful apps for all ages.</p>
+        </div>
+
+        <nav class="footer-legal" aria-labelledby="footer-legal-title">
+          <h2 class="footer-legal__title" id="footer-legal-title">Legal</h2>
+          <!-- Filled from the APPS array -->
+          <div class="footer-legal__grid" id="footer-legal"></div>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Bright Lantern Studio. All rights reserved.</p>
+        <button class="btn btn--ghost btn--sm to-top" id="to-top" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+          Back to top
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  /* ===================================================================
+     1. APPS — edit this array to add, remove or update apps.
+     -------------------------------------------------------------------
+     id           unique, lowercase, no spaces (used for HTML ids)
+     name         app name shown on the card
+     description  one short line
+     status       "coming-soon" or "available"
+     playStoreUrl Google Play link (shown as a button when status is "available")
+     privacyUrl   link to the privacy policy page
+     termsUrl     link to the terms page
+     initials     (optional) text on the icon tile; defaults to the name's initials
+     icon         (optional) { from, to, ink } gradient colours + text colour for the tile
+     logo         (optional) square app icon image (repo path like "/my-app/icon.png" or a data URI);
+                  when set it replaces the initials tile
+     =================================================================== */
+  const APPS = [
+    {
+      id: "hoopstitch",
+      name: "Hoopstitch",
+      description: "A cozy stitching puzzle. Thread the hoop, one stitch at a time.",
+      status: "coming-soon",
+      playStoreUrl: "",
+      privacyUrl: "/hoopstitch/privacy/",
+      termsUrl: "/hoopstitch/terms/",
+      initials: "HS",
+      icon: { from: "#ffd88a", to: "#e0637a", ink: "#2a0f14" },
+      /* Logo: an image path in your repo (e.g. "/hoopstitch/icon.png") or a data URI.
+         Leave empty to show the initials tile instead. */
+      logo: "data:image/webp;base64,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"
+    }
+  ];
+
+  /* Fallback icon colours, used in turn when an app has no "icon" set */
+  const ICON_PALETTE = [
+    { from: "#ffd88a", to: "#ef8a3a", ink: "#2a1a08" },
+    { from: "#a3adff", to: "#5157c9", ink: "#ffffff" },
+    { from: "#8ee3c8", to: "#2c8796", ink: "#062126" },
+    { from: "#f7a8c4", to: "#b04f86", ink: "#ffffff" }
+  ];
+
+  (function () {
+    "use strict";
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    /* ---------- Helpers ---------- */
+    const escapeHTML = (str) => String(str ?? "").replace(/[&<>"']/g, (c) => (
+      { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]
+    ));
+
+    const getInitials = (name) => {
+      const words = String(name).trim().split(/\s+/);
+      if (words.length === 1) return words[0].slice(0, 2);
+      return (words[0][0] + words[1][0]).toUpperCase();
+    };
+
+    const isAvailable = (app) => app.status === "available";
+
+    /* ---------- 2. Render app cards ---------- */
+    function renderApps() {
+      const grid = document.getElementById("app-grid");
+      if (!grid) return;
+
+      grid.innerHTML = APPS.map((app, i) => {
+        const icon = app.icon || ICON_PALETTE[i % ICON_PALETTE.length];
+        const initials = escapeHTML(app.initials || getInitials(app.name));
+        const name = escapeHTML(app.name);
+        const titleId = "app-" + escapeHTML(app.id) + "-title";
+        const live = isAvailable(app);
+
+        const badge = live
+          ? '<span class="badge badge--live">Available on Google Play</span>'
+          : '<span class="badge badge--soon">Coming soon</span>';
+
+        const playButton = live && app.playStoreUrl
+          ? `<div class="app-card__cta">
+               <a class="btn btn--primary btn--sm" href="${escapeHTML(app.playStoreUrl)}" target="_blank" rel="noopener noreferrer">
+                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.6v14.8a1 1 0 0 0 1.52.85l11.9-7.4a1 1 0 0 0 0-1.7L8.52 3.75A1 1 0 0 0 7 4.6z"/></svg>
+                 Get it on Google Play<span class="sr-only"> (${name}, opens in a new tab)</span>
+               </a>
+             </div>`
+          : "";
+
+        return `
+          <li class="reveal" style="--d:${i * 110}ms">
+            <article class="app-card" aria-labelledby="${titleId}">
+              <div class="app-card__top">
+                ${app.logo
+                  ? `<div class="app-icon app-icon--logo"><img src="${escapeHTML(app.logo)}" alt="${name} logo" width="64" height="64" decoding="async"></div>`
+                  : `<div class="app-icon" style="--g1:${escapeHTML(icon.from)};--g2:${escapeHTML(icon.to)};--ink:${escapeHTML(icon.ink || "#fff")}" aria-hidden="true">${initials}</div>`}
+                ${badge}
+              </div>
+              <h3 class="app-card__title" id="${titleId}">${name}</h3>
+              <p class="app-card__desc">${escapeHTML(app.description)}</p>
+              ${playButton}
+              <div class="app-card__links">
+                <a class="text-link" href="${escapeHTML(app.privacyUrl)}">Privacy Policy<span class="sr-only"> for ${name}</span></a>
+                <a class="text-link" href="${escapeHTML(app.termsUrl)}">Terms<span class="sr-only"> for ${name}</span></a>
+              </div>
+            </article>
+          </li>`;
+      }).join("");
+    }
+
+    /* ---------- 3. Render footer legal links ---------- */
+    function renderFooterLinks() {
+      const wrap = document.getElementById("footer-legal");
+      if (!wrap) return;
+      wrap.innerHTML = APPS.map((app) => {
+        const name = escapeHTML(app.name);
+        return `
+          <div class="footer-app">
+            <h3 class="footer-app__name">${name}</h3>
+            <ul>
+              <li><a class="text-link" href="${escapeHTML(app.privacyUrl)}">Privacy Policy<span class="sr-only"> for ${name}</span></a></li>
+              <li><a class="text-link" href="${escapeHTML(app.termsUrl)}">Terms<span class="sr-only"> for ${name}</span></a></li>
+            </ul>
+          </div>`;
+      }).join("");
+    }
+
+    /* ---------- 4. Header: solid/blurred after scrolling ---------- */
+    function initHeader() {
+      const header = document.getElementById("site-header");
+      if (!header) return;
+      let ticking = false;
+      const update = () => {
+        header.classList.toggle("is-scrolled", window.scrollY > 8);
+        ticking = false;
+      };
+      window.addEventListener("scroll", () => {
+        if (!ticking) { ticking = true; requestAnimationFrame(update); }
+      }, { passive: true });
+      update();
+    }
+
+    /* ---------- 5. Mobile menu ---------- */
+    function initMenu() {
+      const header = document.getElementById("site-header");
+      const toggle = document.getElementById("nav-toggle");
+      const menu = document.getElementById("primary-nav");
+      if (!header || !toggle || !menu) return;
+
+      const setOpen = (open, { returnFocus = false } = {}) => {
+        toggle.setAttribute("aria-expanded", String(open));
+        toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        header.classList.toggle("menu-open", open);
+        if (!open && returnFocus) toggle.focus();
+      };
+      const isOpen = () => toggle.getAttribute("aria-expanded") === "true";
+
+      toggle.addEventListener("click", () => setOpen(!isOpen()));
+
+      // Close after choosing a link
+      menu.addEventListener("click", (e) => {
+        if (e.target.closest("a")) setOpen(false);
+      });
+
+      // Close with Escape
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && isOpen()) setOpen(false, { returnFocus: true });
+      });
+
+      // Close when clicking outside the header
+      document.addEventListener("click", (e) => {
+        if (isOpen() && !header.contains(e.target)) setOpen(false);
+      });
+
+      // Reset when resizing to desktop
+      const desktop = window.matchMedia("(min-width: 48rem)");
+      const onChange = () => { if (desktop.matches) setOpen(false); };
+      desktop.addEventListener ? desktop.addEventListener("change", onChange) : desktop.addListener(onChange);
+    }
+
+    /* ---------- 6. Reveal on scroll ---------- */
+    function initReveal() {
+      const items = document.querySelectorAll(".reveal");
+      if (reduceMotion.matches || !("IntersectionObserver" in window)) {
+        items.forEach((el) => el.classList.add("is-visible"));
+        return;
+      }
+      const io = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+      items.forEach((el) => io.observe(el));
+    }
+
+    /* ---------- 7. Hero fireflies (lightweight canvas) ---------- */
+    function initFireflies() {
+      const canvas = document.getElementById("fireflies");
+      const hero = document.querySelector(".hero");
+      if (!canvas || !hero || !canvas.getContext) return { start() {}, stop() {} };
+
+      const ctx = canvas.getContext("2d");
+      let width = 0, height = 0;
+      let particles = [];
+      let rafId = 0;
+      let running = false;
+      let heroVisible = true;
+      let lastTime = 0;
+
+      // Pre-render one soft glowing dot; drawing an image is much cheaper than gradients per frame.
+      const sprite = document.createElement("canvas");
+      const S = 64;
+      sprite.width = sprite.height = S;
+      const sctx = sprite.getContext("2d");
+      const grad = sctx.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, S / 2);
+      grad.addColorStop(0, "rgba(255, 244, 210, 1)");
+      grad.addColorStop(0.18, "rgba(255, 214, 140, 0.9)");
+      grad.addColorStop(0.45, "rgba(246, 185, 77, 0.28)");
+      grad.addColorStop(1, "rgba(246, 185, 77, 0)");
+      sctx.fillStyle = grad;
+      sctx.fillRect(0, 0, S, S);
+
+      const makeParticle = (anywhere) => ({
+        x: Math.random() * width,
+        y: anywhere ? Math.random() * height : height + 20,
+        size: 7 + Math.random() * 13,          // drawn size in CSS px
+        speed: 7 + Math.random() * 16,         // px per second, upward
+        swayAmp: 6 + Math.random() * 18,
+        swayFreq: 0.25 + Math.random() * 0.5,
+        phase: Math.random() * Math.PI * 2,
+        twinkle: 0.6 + Math.random() * 1.2,
+        alpha: 0.35 + Math.random() * 0.6
+      });
+
+      function resize() {
+        const rect = canvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = rect.width;
+        height = rect.height;
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        // Particle count scales with area: fewer on phones, capped on big screens
+        const target = Math.round(Math.max(16, Math.min(56, (width * height) / 24000)));
+        while (particles.length < target) particles.push(makeParticle(true));
+        if (particles.length > target) particles.length = target;
+      }
+
+      function frame(now) {
+        if (!running) return;
+        const dt = Math.min((now - lastTime) / 1000 || 0, 0.05);
+        lastTime = now;
+
+        ctx.clearRect(0, 0, width, height);
+        ctx.globalCompositeOperation = "lighter";
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.y -= p.speed * dt;
+          p.phase += p.swayFreq * dt * Math.PI;
+          if (p.y < -30) { particles[i] = makeParticle(false); continue; }
+
+          const x = p.x + Math.sin(p.phase) * p.swayAmp;
+          const twinkle = 0.55 + 0.45 * Math.sin(p.phase * p.twinkle);
+          const topFade = Math.min(1, p.y / (height * 0.3));   // fade out near the top
+          const bottomFade = Math.min(1, (height - p.y + 20) / 80); // fade in at the bottom
+          ctx.globalAlpha = Math.max(0, p.alpha * twinkle * topFade * bottomFade);
+          ctx.drawImage(sprite, x - p.size / 2, p.y - p.size / 2, p.size, p.size);
+        }
+        ctx.globalAlpha = 1;
+        rafId = requestAnimationFrame(frame);
+      }
+
+      function start() {
+        if (running || reduceMotion.matches || !heroVisible || document.hidden) return;
+        running = true;
+        lastTime = performance.now();
+        rafId = requestAnimationFrame(frame);
+      }
+      function stop() {
+        running = false;
+        cancelAnimationFrame(rafId);
+      }
+      function clear() { ctx.clearRect(0, 0, width, height); }
+
+      // Only animate while the hero is on screen and the tab is visible
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(([entry]) => {
+          heroVisible = entry.isIntersecting;
+          heroVisible ? start() : stop();
+        }).observe(hero);
+      }
+      document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
+
+      let resizeTimer = 0;
+      window.addEventListener("resize", () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(resize, 150);
+      }, { passive: true });
+
+      resize();
+      start();
+      return { start, stop, clear };
+    }
+
+    /* ---------- 8. Back to top ---------- */
+    function initBackToTop() {
+      const btn = document.getElementById("to-top");
+      const brand = document.getElementById("brand-link");
+      if (!btn) return;
+      btn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: reduceMotion.matches ? "auto" : "smooth" });
+        if (brand) brand.focus({ preventScroll: true });
+      });
+    }
+
+    /* ---------- Boot ---------- */
+    renderApps();
+    renderFooterLinks();
+    initHeader();
+    initMenu();
+    initReveal();
+    const fireflies = initFireflies();
+    initBackToTop();
+
+    // React live if the user changes their reduced-motion setting
+    const onMotionChange = () => {
+      if (reduceMotion.matches) {
+        fireflies.stop();
+        fireflies.clear && fireflies.clear();
+        document.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-visible"));
+      } else {
+        fireflies.start();
+      }
+    };
+    reduceMotion.addEventListener ? reduceMotion.addEventListener("change", onMotionChange) : reduceMotion.addListener(onMotionChange);
+  })();
+  </script>
+</body>
+</html>
